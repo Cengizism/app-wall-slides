@@ -1,26 +1,71 @@
 import { useState, useEffect } from "react";
-import "./App.css";
 import quotesData from "./quotes.json";
 import Quoter from "./Quoter";
+import { Autoplay, Keyboard, EffectFade } from "swiper";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "./App.css";
+import "swiper/css";
+import "swiper/css/effect-fade";
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [quote, setQuote] = useState(quotesData[0]);
+  const [quotes, setQuotes] = useState([]);
+  const [isEnd, setIsEnd] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCount((count) => (count < quotesData.length - 1 ? count + 1 : 0));
-    }, 2000);
-    return () => clearInterval(interval);
+    setQuotes(quotesData);
   }, []);
 
   useEffect(() => {
-    setQuote(quotesData[count]);
-  }, [count]);
+    if (isEnd) {
+      setQuotes([...shuffleArray(quotes)]);
+      setIsEnd(false);
+    }
+  }, [isEnd]);
+
+  function shuffleArray(unshuffled) {
+    return unshuffled
+      .map((value) => ({ value, sort: Math.random() }))
+      .sort((a, b) => a.sort - b.sort)
+      .map(({ value }) => value);
+  }
+
+  const swiperInit = (swiper) => {
+    console.log(swiper.isEnd);
+  };
+
+  const slideChange = () => {
+    console.log("slide change");
+  };
+
+  const sliderReachEnd = (swiper) => {
+    console.log("reached end!");
+    swiper.isEnd = false;
+    // setIsEnd(true);
+  };
 
   return (
     <div className="App">
-      <Quoter quote={quote} />
+      <Swiper
+        modules={[Autoplay, Keyboard, EffectFade]}
+        spaceBetween={50}
+        slidesPerView={1}
+        effect={"fade"}
+        autoplay={{ delay: 100000 }}
+        loop={true}
+        keyboard={{ enabled: true }}
+        onSwiper={swiperInit}
+        onSlideChange={slideChange}
+        onReachEnd={sliderReachEnd}
+        className="mySwiper"
+      >
+        {quotes.map((quote, index) => {
+          return (
+            <SwiperSlide key={index}>
+              <Quoter quote={quote} />
+            </SwiperSlide>
+          );
+        })}
+      </Swiper>
     </div>
   );
 }

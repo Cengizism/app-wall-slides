@@ -3,19 +3,19 @@ function Quoter({ quote }) {
     if (typeof block === "object") {
       return block.map((line, index) => {
         return (
-          <>
-            <i key={index}>{line}</i>
+          <span key={index}>
+            <i>{line}</i>
             <br />
-          </>
+          </span>
         );
       });
     }
 
     return (
-      <>
+      <span>
         <i>{block}</i>
         <br />
-      </>
+      </span>
     );
   };
 

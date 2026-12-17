@@ -1,25 +1,36 @@
 .App {
   background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   font-size: calc(1.6rem + 1.5vmin);
   color: white;
 }
 
 blockquote {
-  max-width: 65%;
+  min-height: 100vh;
+  max-width: 70%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0 0 3rem;
 }
 
 blockquote i {
-  /* background: -webkit-linear-gradient(45deg, #a87506, #00ff95 80%); */
-  /* -webkit-background-clip: text; */
-  /* -webkit-text-fill-color: transparent; */
+  /* background: -webkit-linear-gradient(45deg, #a87506, #00ff95 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; */
   font-weight: bold;
 }
 
 cite {
+  margin-top: 0.8rem;
   font-size: calc(0.5rem + 1.5vmin);
+}
+
+.swiper-slide {
+  opacity: 0 !important;
+}
+
+.swiper-slide-visible {
+  opacity: 1 !important;
 }

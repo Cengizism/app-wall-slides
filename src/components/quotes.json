@@ -1,7 +1,7 @@
 [
   {
     "block": [
-      "Mutsuz musun?",
+      "1. Mutsuz musun?",
       "Hic dusunmeden seni uzen seyden vazgec!",
       "Rabbim sagim ve solum sana emanet,",
       "hakkimda hayirli olani nasip et.."
@@ -9,7 +9,7 @@
     "type": "motivation"
   },{
     "block": [
-      "Cok dolarsan Rabbine anlat",
+      "2. Cok dolarsan Rabbine anlat",
       "Sikilinca Rabbine sigin",
       "Terk edilirsen Rabbini yalnizligina ekle",
       "Yokluga dusersen varligi ile herseyi var eden Rabbinin kapisini cal",
@@ -19,7 +19,7 @@
     "type": "motivation"
   },{
     "block": [
-      "Ben degerliyim",
+      "3. Ben degerliyim",
       "Ben gucluyum",
       "Ben basariliyim",
       "Ben yilmam",
@@ -37,17 +37,17 @@
     "type": "motivation"
   },
   {
-    "block": "Guzel goren guzel dusunur, guzel dusunen ise hayattan lezzet alir.",
+    "block": "4. Guzel goren guzel dusunur, guzel dusunen ise hayattan lezzet alir.",
     "cite": "Bediuzzaman Said Nursi",
     "type": "quote"
   },
   {
-    "block": "Simplicity is the ultimate sophistication.",
+    "block": "5. Simplicity is the ultimate sophistication.",
     "cite": "Leonardo da Vinci",
     "type": "quote"
   },
   {
-    "block": "Gravitation is not the reason for falling in love.",
+    "block": "6. Gravitation is not the reason for falling in love.",
     "cite": "Albert Einstein",
     "type": "quote"
   }
