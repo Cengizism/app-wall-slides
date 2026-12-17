@@ -17,7 +17,7 @@ function App() {
 
   useEffect(() => {
     if (isEnd) {
-      setQuotes([...shuffleArray(quotes)]);
+      setQuotes((current) => [...shuffleArray(current)]);
       setIsEnd(false);
     }
   }, [isEnd]);
