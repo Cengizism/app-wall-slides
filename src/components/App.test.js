@@ -1,9 +1,18 @@
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-import { render, screen } from '@testing-library/react';
-import App from './App';
+jest.mock("swiper/react", () => ({
+  Swiper: ({ children }) => <div>{children}</div>,
+  SwiperSlide: ({ children }) => <div>{children}</div>,
+}));
 
-test('render quotes', () => {
+jest.mock("swiper", () => ({
+  Autoplay: {},
+  Keyboard: {},
+  EffectFade: {},
+}));
+
+test("render quotes", () => {
   render(<App />);
-  // TODO: Add tests later
-  expect(true).toBeTruthy();
+  expect(screen.getByText(/Mutsuz musun/)).toBeInTheDocument();
 });

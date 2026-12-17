@@ -28,6 +28,11 @@
       "react-app/jest"
     ]
   },
+  "jest": {
+    "moduleNameMapper": {
+      "^swiper/css": "<rootDir>/src/styleMock.js"
+    }
+  },
   "browserslist": {
     "production": [
       ">0.2%",
