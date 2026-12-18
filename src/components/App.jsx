@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import quotesData from "./quotes.json";
 import Quoter from "./Quoter";
-import { Autoplay, Keyboard, EffectFade } from "swiper";
+import { Autoplay, Keyboard, EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "./App.css";
 import "swiper/css";
