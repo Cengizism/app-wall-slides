@@ -76,23 +76,31 @@ test("system theme is the default and manual selection persists", () => {
   expect(screen.getByRole("main")).toHaveAttribute("data-theme", "dark");
 });
 
-test("Random affects autoplay only, skips the current slide and persists", () => {
+test("Random shares an order across autoplay and navigation without restarting the timer", () => {
   vi.useFakeTimers();
   const view = render(<App />);
   const button = screen.getByRole("switch", { name: "Random" });
-  expect(button).toHaveAttribute("aria-checked", "false");
   act(() => vi.advanceTimersByTime(60000));
+  vi.spyOn(Math, "random").mockReturnValue(0);
   fireEvent.click(button);
-  expect(screen.getByRole("timer")).toHaveAccessibleName("0:40");
-  const rng = vi.spyOn(Math, "random").mockReturnValue(0.99);
-  act(() => vi.advanceTimersByTime(40000));
-  rng.mockRestore();
-  expect(screen.getByText(/ALBERT EINSTEIN/)).toBeInTheDocument();
-  fireEvent.keyDown(window, { key: "ArrowRight" });
   expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  expect(screen.getByRole("timer")).toHaveAccessibleName("0:40");
+  act(() => vi.advanceTimersByTime(40000));
+  expect(screen.getByText(/GUCLUYUM/)).toBeInTheDocument();
+  fireEvent.keyDown(window, { key: "ArrowLeft" });
+  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  fireEvent.keyDown(window, { key: "ArrowRight" });
+  expect(screen.getByText(/GUCLUYUM/)).toBeInTheDocument();
+  fireEvent.click(button);
+  expect(screen.getByText(/GUCLUYUM/)).toBeInTheDocument();
+  fireEvent.keyDown(window, { key: "ArrowLeft" });
+  expect(screen.getByText(/COK DOLARSAN/)).toBeInTheDocument();
+  fireEvent.click(button);
+  fireEvent.keyDown(window, { key: "ArrowRight" });
   view.unmount();
   render(<App />);
   expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+  expect(screen.getByText(/COK DOLARSAN/)).toBeInTheDocument();
 });
 
 test("shortcut hints are static and R and M have no effect", () => {

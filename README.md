@@ -14,7 +14,7 @@ Edit [src/slides.json](src/slides.json). Each slide has a `lines` array and an o
 
 - Arrow keys, Page Up, Page Down or horizontal swipes change pages.
 - Space pauses and resumes the countdown.
-- The Random switch shuffles automatic advances without immediately repeating a slide. Manual navigation stays sequential. The switch setting is saved locally.
+- Random uses one shuffled order for autoplay, arrow keys and swipes. Each round visits every page once and avoids repeating the last page at the start of the next round. Switching modes keeps the current page and countdown. The setting is saved locally and reloading in Random mode starts a fresh shuffle. Previous wraps within the current playlist, including after a reshuffle.
 - The speaker button toggles mechanical clicks. Each visit starts muted. Enabling sound plays one confirmation click.
 - Light, dark and system change the wall and toolbar colors. The default follows the system until a preference is saved in local storage.
 - Click the wall outside the board to hide or restore the controls. The progress bar stays visible and the choice is saved locally.

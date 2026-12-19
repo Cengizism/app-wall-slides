@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { advance, playlist } from "./order";
 import slides from "../slides.json";
 import { paginate } from "./layout";
 import { createClicks } from "./clicks";
@@ -9,7 +10,6 @@ const pages = slides.flatMap((slide) => {
 });
 
 export function usePlayback() {
-  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [sound, setSound] = useState(false);
   const [random, setRandom] = useState(() => {
@@ -19,7 +19,11 @@ export function usePlayback() {
       return false;
     }
   });
+  const [list, setList] = useState(() => playlist(pages.length, random));
+  const index = list.order[list.position];
+
   function toggleRandom() {
+    setList(playlist(pages.length, !random, index));
     setRandom(!random);
     try {
       localStorage.setItem("wallapp.random", String(!random));
@@ -32,11 +36,14 @@ export function usePlayback() {
   const [elapsed, setElapsed] = useState(0);
   const offset = useRef(0);
 
-  const move = useCallback((step: number) => {
-    offset.current = 0;
-    setElapsed(0);
-    setIndex((i) => (i + step + pages.length) % pages.length);
-  }, []);
+  const move = useCallback(
+    (step: 1 | -1) => {
+      offset.current = 0;
+      setElapsed(0);
+      setList(advance(list, step, random));
+    },
+    [list, random],
+  );
 
   useEffect(() => {
     if (paused) return;
@@ -44,14 +51,11 @@ export function usePlayback() {
     const timer = window.setInterval(() => {
       offset.current = performance.now() - start;
       if (offset.current >= duration) {
-        const step = random
-          ? 1 + Math.floor(Math.random() * (pages.length - 1))
-          : 1;
-        move(step);
+        move(1);
       } else setElapsed(offset.current);
     }, 250);
     return () => clearInterval(timer);
-  }, [paused, index, move, duration, random]);
+  }, [paused, index, move, duration]);
 
   const togglePause = useCallback(() => setPaused((value) => !value), []);
 
