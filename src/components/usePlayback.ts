@@ -23,6 +23,11 @@ export function usePlayback() {
     setIndex((i) => (i + step + pages.length) % pages.length);
   }, []);
 
+  const randomSlide = useCallback(() => {
+    if (pages.length > 1)
+      move(1 + Math.floor(Math.random() * (pages.length - 1)));
+  }, [move]);
+
   useEffect(() => {
     if (paused) return;
     const start = performance.now() - offset.current;
@@ -58,6 +63,10 @@ export function usePlayback() {
         case "PageUp":
           move(-1);
           break;
+        case "r":
+        case "R":
+          if (!event.repeat) randomSlide();
+          break;
         case "m":
         case "M":
           if (!event.repeat) toggleSound();
@@ -77,7 +86,7 @@ export function usePlayback() {
       void clicks.current?.close();
       clicks.current = null;
     };
-  }, [move, togglePause, toggleSound]);
+  }, [move, randomSlide, togglePause, toggleSound]);
 
   return {
     lines,
@@ -87,6 +96,7 @@ export function usePlayback() {
     paused,
     sound,
     move,
+    randomSlide,
     togglePause,
     toggleSound,
     seconds: Math.ceil((duration - elapsed) / 1000),

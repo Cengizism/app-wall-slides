@@ -148,7 +148,7 @@ kbd svg {
     transition: none;
   }
 }
-@media (max-width: 670px) {
+@media (max-width: 750px) {
   footer {
     flex-direction: column-reverse;
     gap: 6px;
@@ -175,4 +175,15 @@ kbd svg {
   display: block;
   line-height: 1.4;
   word-break: break-all;
+}
+
+@media (max-width: 410px) {
+  nav.panel {
+    max-width: 94vw;
+    flex-wrap: wrap;
+  }
+  nav button {
+    padding: 0 3px;
+    gap: 3px;
+  }
 }

@@ -41,6 +41,7 @@ function App() {
     paused,
     sound,
     move,
+    randomSlide,
     togglePause,
     toggleSound,
     seconds,
@@ -131,6 +132,13 @@ function App() {
           <button onClick={togglePause}>
             <kbd>Space</kbd>
             {paused ? "Resume" : "Pause"}
+          </button>
+          <button
+            onClick={randomSlide}
+            aria-label="Random slide"
+            aria-keyshortcuts="R"
+          >
+            <kbd>R</kbd>Random
           </button>
           <button onClick={toggleSound}>
             <kbd>M</kbd>

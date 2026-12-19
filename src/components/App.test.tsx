@@ -73,3 +73,19 @@ test("system theme is the default and manual selection persists", () => {
   render(<App />);
   expect(screen.getByRole("main")).toHaveAttribute("data-theme", "dark");
 });
+
+test("Random and R select another slide and preserve pause", () => {
+  vi.useFakeTimers();
+  render(<App />);
+  act(() => vi.advanceTimersByTime(8000));
+  fireEvent.keyDown(window, { key: " " });
+  const board = document.querySelector(".sr-only")!;
+  const first = board.textContent;
+  fireEvent.click(screen.getByLabelText("Random slide"));
+  expect(board.textContent).not.toBe(first);
+  const second = board.textContent;
+  fireEvent.keyDown(window, { key: "r" });
+  expect(board.textContent).not.toBe(second);
+  act(() => vi.advanceTimersByTime(2000));
+  expect(screen.getByRole("timer")).toHaveAccessibleName("1:40");
+});
