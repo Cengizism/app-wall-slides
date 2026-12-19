@@ -21,7 +21,15 @@ function sequence(from: string, to: string, index: number) {
   return symbols;
 }
 
-// Rasterize each glyph once per transition, including its material and lighting.
+// Reuse painted glyphs while the board size and loaded font stay the same.
+const atlases = new WeakMap<
+  HTMLCanvasElement,
+  {
+    key: string;
+    face: ReturnType<typeof faceCache>;
+  }
+>();
+
 function faceCache(width: number, height: number, fontSize: number) {
   const cache = new Map<Glyph, HTMLCanvasElement>();
   return (glyph: Glyph) => {
@@ -76,7 +84,17 @@ export function animateFlaps(
   const w = Math.round(slotW * 0.9);
   const h = Math.round(slotH * 0.46);
   if (!w || !h) return;
-  const face = faceCache(w, h * 2, (width * 0.024) / 0.91);
+  const key = [
+    width,
+    height,
+    document.fonts.check('350 16px "Inter Variable"'),
+  ].join(":");
+  let atlas = atlases.get(canvas);
+  if (atlas?.key !== key) {
+    atlas = { key, face: faceCache(w, h * 2, (width * 0.024) / 0.91) };
+    atlases.set(canvas, atlas);
+  }
+  const { face } = atlas;
   const gap = Math.max(1, Math.round(slotH * 0.016));
   const motors = Array.from(target, (to, i) => {
     const col = i % columns;
