@@ -8,7 +8,7 @@ Use Node.js 22.12 or newer. Run `npm ci`, then `npm run dev` and open the URL pr
 
 ## Editing the board
 
-Edit [src/slides.json](src/slides.json). Each slide has a `lines` array and an optional `cite` string. Lines wrap at 30 characters and the board holds 8 rows. Longer slides automatically paginate and share the 100-second slide duration. The footer counts individual board pages.
+Edit [src/slides.json](src/slides.json). Each slide has a `lines` array and an optional `cite` string. The `source` link records the reference and is never displayed. Lines wrap at 30 characters and the board holds 8 rows. Longer slides automatically paginate and share the 100-second slide duration. The footer counts individual board pages.
 
 ## Controls
 

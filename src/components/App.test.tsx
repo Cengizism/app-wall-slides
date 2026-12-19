@@ -44,12 +44,12 @@ test("reduced motion settles immediately and navigation wraps on the same board"
       container.querySelectorAll<HTMLElement>(".top:not(.moving)"),
       (e) => e.dataset.letter,
     ).join(""),
-  ).toContain("MUTSUZ MUSUN?");
+  ).toContain("SIMPLICITY");
   fireEvent.keyDown(window, { key: "ArrowLeft" });
   expect(screen.getByText(/ALBERT EINSTEIN/)).toBeInTheDocument();
   expect(container.querySelector(".slot")).toBe(slots[0]);
   fireEvent.keyDown(window, { key: "ArrowRight" });
-  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  expect(screen.getByText(/SIMPLICITY/)).toBeInTheDocument();
 });
 
 test("pausing preserves remaining time and resuming advances the slide", () => {
@@ -61,7 +61,7 @@ test("pausing preserves remaining time and resuming advances the slide", () => {
   expect(screen.getByRole("timer")).toHaveAccessibleName("0:40");
   fireEvent.click(screen.getByLabelText("Resume playback"));
   act(() => vi.advanceTimersByTime(40000));
-  expect(screen.getByText(/COK DOLARSAN/)).toBeInTheDocument();
+  expect(screen.getByText(/TRUST THYSELF/)).toBeInTheDocument();
 });
 
 test("system theme is the default and manual selection persists", () => {
@@ -83,24 +83,24 @@ test("Random shares an order across autoplay and navigation without restarting t
   act(() => vi.advanceTimersByTime(60000));
   vi.spyOn(Math, "random").mockReturnValue(0);
   fireEvent.click(button);
-  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  expect(screen.getByText(/SIMPLICITY/)).toBeInTheDocument();
   expect(screen.getByRole("timer")).toHaveAccessibleName("0:40");
   act(() => vi.advanceTimersByTime(40000));
-  expect(screen.getByText(/GUCLUYUM/)).toBeInTheDocument();
+  expect(screen.getByText(/THERE IS NO CHARM/)).toBeInTheDocument();
   fireEvent.keyDown(window, { key: "ArrowLeft" });
-  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  expect(screen.getByText(/SIMPLICITY/)).toBeInTheDocument();
   fireEvent.keyDown(window, { key: "ArrowRight" });
-  expect(screen.getByText(/GUCLUYUM/)).toBeInTheDocument();
+  expect(screen.getByText(/THERE IS NO CHARM/)).toBeInTheDocument();
   fireEvent.click(button);
-  expect(screen.getByText(/GUCLUYUM/)).toBeInTheDocument();
+  expect(screen.getByText(/THERE IS NO CHARM/)).toBeInTheDocument();
   fireEvent.keyDown(window, { key: "ArrowLeft" });
-  expect(screen.getByText(/COK DOLARSAN/)).toBeInTheDocument();
+  expect(screen.getByText(/TRUST THYSELF/)).toBeInTheDocument();
   fireEvent.click(button);
   fireEvent.keyDown(window, { key: "ArrowRight" });
   view.unmount();
   render(<App />);
   expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
-  expect(screen.getByText(/COK DOLARSAN/)).toBeInTheDocument();
+  expect(screen.getByText(/TRUST THYSELF/)).toBeInTheDocument();
 });
 
 test("shortcut hints are static and R and M have no effect", () => {
@@ -111,7 +111,7 @@ test("shortcut hints are static and R and M have no effect", () => {
   expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
   fireEvent.click(screen.getByText("Navigate"));
   expect(screen.getByRole("main")).toHaveAttribute("data-hidden", "false");
-  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  expect(screen.getByText(/SIMPLICITY/)).toBeInTheDocument();
   expect(screen.getByText("Space").closest("button")).toBeNull();
 });
 
