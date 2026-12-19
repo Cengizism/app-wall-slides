@@ -11,7 +11,7 @@ const pages = slides.flatMap((slide) => {
 export function usePlayback() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const clicks = useRef<ReturnType<typeof createClicks> | null>(null);
   const { lines, duration } = pages[index];
   const [elapsed, setElapsed] = useState(0);
@@ -40,16 +40,24 @@ export function usePlayback() {
   }, [paused, index, move, duration]);
 
   const togglePause = useCallback(() => setPaused((value) => !value), []);
-  const toggleSound = useCallback(() => {
-    if (clicks.current) {
-      void clicks.current.close();
-      clicks.current = null;
-    } else if (window.AudioContext) {
-      clicks.current = createClicks();
-      clicks.current.play();
+  const toggleSound = useCallback(() => setSound((value) => !value), []);
+
+  useEffect(() => {
+    if (!sound || !window.AudioContext) return;
+    const audio = createClicks();
+    clicks.current = audio;
+    function unlock() {
+      audio.resume();
     }
-    setSound(Boolean(clicks.current));
-  }, []);
+    window.addEventListener("pointerup", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerup", unlock);
+      window.removeEventListener("keydown", unlock);
+      clicks.current = null;
+      void audio.close();
+    };
+  }, [sound]);
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
@@ -83,8 +91,6 @@ export function usePlayback() {
     window.addEventListener("keydown", keydown);
     return () => {
       window.removeEventListener("keydown", keydown);
-      void clicks.current?.close();
-      clicks.current = null;
     };
   }, [move, randomSlide, togglePause, toggleSound]);
 

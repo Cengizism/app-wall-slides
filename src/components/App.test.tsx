@@ -89,3 +89,15 @@ test("Random and R select another slide and preserve pause", () => {
   act(() => vi.advanceTimersByTime(2000));
   expect(screen.getByRole("timer")).toHaveAccessibleName("1:40");
 });
+
+test("sound defaults on and both controls stay in sync with M", () => {
+  render(<App />);
+  const button = screen.getByLabelText("Mechanical sound");
+  expect(button).toHaveAttribute("aria-pressed", "true");
+  fireEvent.keyDown(window, { key: "m" });
+  expect(button).toHaveAttribute("aria-pressed", "false");
+  fireEvent.click(screen.getByText("Sound"));
+  expect(button).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-pressed", "false");
+});
