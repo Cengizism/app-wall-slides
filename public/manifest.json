@@ -1,6 +1,6 @@
 {
-  "short_name": "WallApp",
-  "name": "WallApp Split-Flap Display",
+  "short_name": "Flapboard",
+  "name": "Flapboard Split-Flap Display",
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#000000",

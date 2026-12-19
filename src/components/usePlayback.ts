@@ -14,7 +14,7 @@ export function usePlayback() {
   const [sound, setSound] = useState(false);
   const [random, setRandom] = useState(() => {
     try {
-      return localStorage.getItem("wallapp.random") === "true";
+      return localStorage.getItem("flapboard.random") === "true";
     } catch {
       return false;
     }
@@ -26,7 +26,7 @@ export function usePlayback() {
     setList(playlist(pages.length, !random, index));
     setRandom(!random);
     try {
-      localStorage.setItem("wallapp.random", String(!random));
+      localStorage.setItem("flapboard.random", String(!random));
     } catch {
       // Continue with the in-memory setting.
     }

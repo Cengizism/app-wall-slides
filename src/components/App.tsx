@@ -23,7 +23,7 @@ type Theme = (typeof themes)[number][0];
 
 function savedTheme(): Theme {
   try {
-    const saved = localStorage.getItem("wallapp.theme");
+    const saved = localStorage.getItem("flapboard.theme");
     return themes.find(([name]) => name === saved)?.[0] ?? "system";
   } catch {
     return "system";
@@ -34,7 +34,7 @@ function App() {
   const [theme, setTheme] = useState(savedTheme);
   const [hidden, setHidden] = useState(() => {
     try {
-      return localStorage.getItem("wallapp.hideControls") === "true";
+      return localStorage.getItem("flapboard.hideControls") === "true";
     } catch {
       return false;
     }
@@ -45,7 +45,7 @@ function App() {
   function toggleControls() {
     setHidden(!hidden);
     try {
-      localStorage.setItem("wallapp.hideControls", String(!hidden));
+      localStorage.setItem("flapboard.hideControls", String(!hidden));
     } catch {
       // Keep the in-memory preference when storage is disabled.
     }
@@ -73,7 +73,7 @@ function App() {
   function selectTheme(name: Theme) {
     setTheme(name);
     try {
-      localStorage.setItem("wallapp.theme", name);
+      localStorage.setItem("flapboard.theme", name);
     } catch {
       // The selected background still works when storage is disabled.
     }

@@ -1,6 +1,8 @@
 <img width="1271" height="1037" alt="Screenshot 2026-12-19 at 16 09 11" src="https://github.com/user-attachments/assets/9a464f24-7330-4644-9938-cff99f5ab8de" />
 
-# WallApp
+# Flapboard
+
+[Open Flapboard](https://cengizism.com/flapboard/)
 
 A split-flap display built with React, TypeScript and Vite. Inter is served locally through Fontsource. The controls use Lucide icons.
 

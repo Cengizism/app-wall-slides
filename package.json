@@ -1,8 +1,8 @@
 {
-  "name": "wallapp",
+  "name": "flapboard",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://cengizism.com/app-wall-slides",
+  "homepage": "https://cengizism.com/flapboard",
   "type": "module",
   "scripts": {
     "dev": "vite",

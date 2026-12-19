@@ -15,7 +15,7 @@
 }
 
 .board::after {
-  content: "WALLAPP";
+  content: "FLAPBOARD";
   position: absolute;
   bottom: 2.7%;
   width: 100%;
