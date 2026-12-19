@@ -1,4 +1,5 @@
-<img width="1271" height="1037" alt="Screenshot 2026-12-19 at 16 09 11" src="https://github.com/user-attachments/assets/9a464f24-7330-4644-9938-cff99f5ab8de" />
+<img width="1170" height="869" alt="Screenshot 2026-12-19 at 16 32 27" src="https://github.com/user-attachments/assets/3be542b2-8af4-4b91-8891-de6e3653731b" />
+
 
 # Flapboard
 
