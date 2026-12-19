@@ -6,12 +6,20 @@ import type { createClicks } from "./clicks";
 
 type Clicks = RefObject<ReturnType<typeof createClicks> | null>;
 
-function Board({ lines, clicks }: { lines: string[]; clicks: Clicks }) {
+function Board({
+  lines,
+  clicks,
+  replay,
+}: {
+  lines: string[];
+  clicks: Clicks;
+  replay: number;
+}) {
   const overlay = useRef<HTMLCanvasElement>(null);
   const previous = useRef("");
   const target = tiles(lines);
   useLayoutEffect(() => {
-    const from = previous.current;
+    const from = previous.current === target ? "" : previous.current;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       previous.current = target;
       return;
@@ -27,7 +35,7 @@ function Board({ lines, clicks }: { lines: string[]; clicks: Clicks }) {
       cancelAnimationFrame(commit);
       stop?.();
     };
-  }, [target, clicks]);
+  }, [target, clicks, replay]);
 
   return (
     <section className="board" aria-label="Split-flap display">

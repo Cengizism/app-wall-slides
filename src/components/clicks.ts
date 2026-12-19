@@ -1,5 +1,5 @@
 // Short filtered noise bursts simulate a plastic leaf striking its stop.
-export function createClicks() {
+export function createClicks(onBlocked: (blocked: boolean) => void) {
   const context = new AudioContext();
   const buffer = context.createBuffer(
     1,
@@ -19,14 +19,27 @@ export function createClicks() {
   const volume = context.createGain();
   volume.gain.value = 0.12;
   filter.connect(volume).connect(context.destination);
+  function reportState() {
+    onBlocked(context.state !== "running");
+  }
+  context.onstatechange = reportState;
+  reportState();
   return {
-    resume() {
-      if (context.state === "suspended") void context.resume();
+    async resume() {
+      if (context.state !== "running") {
+        try {
+          await context.resume();
+        } catch {
+          return false;
+        }
+      }
+      if (context.state === "closed") return false;
+      reportState();
+      return context.state === "running";
     },
     play() {
       // Autoplay restrictions can suspend audio until the first gesture.
       // Never queue a burst of missed impacts while waiting for permission.
-      if (context.state === "suspended") void context.resume();
       if (context.state !== "running") return;
       const source = context.createBufferSource();
       source.buffer = buffer;
@@ -34,6 +47,9 @@ export function createClicks() {
       source.connect(filter);
       source.start(context.currentTime + Math.random() * 0.012);
     },
-    close: () => context.close(),
+    close() {
+      context.onstatechange = null;
+      return context.close();
+    },
   };
 }

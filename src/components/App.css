@@ -187,3 +187,8 @@ kbd svg {
     gap: 3px;
   }
 }
+
+button.replay {
+  width: auto;
+  padding-inline: 12px;
+}

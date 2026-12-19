@@ -12,6 +12,8 @@ export function usePlayback() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [sound, setSound] = useState(true);
+  const [blocked, setBlocked] = useState(false);
+  const [replay, setReplay] = useState(0);
   const soundOn = useRef(true);
   const audio = useRef<ReturnType<typeof createClicks> | null>(null);
   const clicks = useRef<ReturnType<typeof createClicks> | null>(null);
@@ -43,11 +45,20 @@ export function usePlayback() {
 
   const togglePause = useCallback(() => setPaused((value) => !value), []);
 
-  const unlock = useCallback(() => {
+  const unlock = useCallback((event?: Event) => {
+    if (
+      event?.target instanceof Element &&
+      event.target.closest("[data-replay]")
+    )
+      return;
     if (!soundOn.current || !window.AudioContext) return;
-    if (!audio.current) audio.current = createClicks();
-    audio.current.resume();
+    if (!audio.current) audio.current = createClicks(setBlocked);
+    void audio.current.resume();
     clicks.current = audio.current;
+  }, []);
+
+  const playWithSound = useCallback(async () => {
+    if (await audio.current?.resume()) setReplay((value) => value + 1);
   }, []);
 
   const toggleSound = useCallback(() => {
@@ -60,7 +71,7 @@ export function usePlayback() {
 
   useEffect(() => {
     if (!window.AudioContext) return;
-    audio.current = createClicks();
+    audio.current = createClicks(setBlocked);
     if (soundOn.current) clicks.current = audio.current;
     window.addEventListener("pointerup", unlock);
     window.addEventListener("keydown", unlock);
@@ -115,6 +126,9 @@ export function usePlayback() {
     count: pages.length,
     paused,
     sound,
+    blocked: sound && blocked,
+    playWithSound,
+    replay,
     move,
     randomSlide,
     togglePause,

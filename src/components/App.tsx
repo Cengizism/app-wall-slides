@@ -40,6 +40,9 @@ function App() {
     count,
     paused,
     sound,
+    blocked,
+    playWithSound,
+    replay,
     move,
     randomSlide,
     togglePause,
@@ -69,6 +72,11 @@ function App() {
       }}
     >
       <header>
+        {blocked && (
+          <button className="panel replay" data-replay onClick={playWithSound}>
+            <Play /> Play with sound
+          </button>
+        )}
         <button
           className="panel"
           aria-label="Mechanical sound"
@@ -113,7 +121,7 @@ function App() {
           if (Math.abs(distance) > 35) move(distance < 0 ? 1 : -1);
         }}
       >
-        <Board clicks={clicks} lines={lines} />
+        <Board replay={replay} clicks={clicks} lines={lines} />
       </div>
       <footer>
         <nav className="panel" aria-label="Playback shortcuts">
