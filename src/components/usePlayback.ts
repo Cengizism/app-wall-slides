@@ -12,6 +12,8 @@ export function usePlayback() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [sound, setSound] = useState(true);
+  const soundOn = useRef(true);
+  const audio = useRef<ReturnType<typeof createClicks> | null>(null);
   const clicks = useRef<ReturnType<typeof createClicks> | null>(null);
   const { lines, duration } = pages[index];
   const [elapsed, setElapsed] = useState(0);
@@ -40,24 +42,36 @@ export function usePlayback() {
   }, [paused, index, move, duration]);
 
   const togglePause = useCallback(() => setPaused((value) => !value), []);
-  const toggleSound = useCallback(() => setSound((value) => !value), []);
+
+  const unlock = useCallback(() => {
+    if (!soundOn.current || !window.AudioContext) return;
+    if (!audio.current) audio.current = createClicks();
+    audio.current.resume();
+    clicks.current = audio.current;
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    const next = !soundOn.current;
+    soundOn.current = next;
+    if (next) unlock();
+    else clicks.current = null;
+    setSound(next);
+  }, [unlock]);
 
   useEffect(() => {
-    if (!sound || !window.AudioContext) return;
-    const audio = createClicks();
-    clicks.current = audio;
-    function unlock() {
-      audio.resume();
-    }
+    if (!window.AudioContext) return;
+    audio.current = createClicks();
+    if (soundOn.current) clicks.current = audio.current;
     window.addEventListener("pointerup", unlock);
     window.addEventListener("keydown", unlock);
     return () => {
       window.removeEventListener("pointerup", unlock);
       window.removeEventListener("keydown", unlock);
       clicks.current = null;
-      void audio.close();
+      void audio.current?.close();
+      audio.current = null;
     };
-  }, [sound]);
+  }, [unlock]);
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {

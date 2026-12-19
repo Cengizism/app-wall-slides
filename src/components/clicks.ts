@@ -26,6 +26,7 @@ export function createClicks() {
     play() {
       // Autoplay restrictions can suspend audio until the first gesture.
       // Never queue a burst of missed impacts while waiting for permission.
+      if (context.state === "suspended") void context.resume();
       if (context.state !== "running") return;
       const source = context.createBufferSource();
       source.buffer = buffer;

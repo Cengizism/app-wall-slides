@@ -101,3 +101,51 @@ test("sound defaults on and both controls stay in sync with M", () => {
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-pressed", "false");
 });
+
+test("turning sound back on resumes the same audio session", () => {
+  const sessions: { state: string; resume: () => Promise<void>; close: () => Promise<void> }[] =
+    [];
+  class FakeAudioContext {
+    state = "suspended";
+    sampleRate = 8000;
+    destination = {};
+    constructor() {
+      sessions.push(this);
+    }
+    createBuffer() {
+      return { getChannelData: () => new Float32Array(8) };
+    }
+    createBiquadFilter() {
+      return {
+        type: "",
+        frequency: { value: 0 },
+        Q: { value: 0 },
+        connect() {
+          return this;
+        },
+      };
+    }
+    createGain() {
+      return { gain: { value: 0 }, connect() {} };
+    }
+    resume() {
+      this.state = "running";
+      return Promise.resolve();
+    }
+    close() {
+      this.state = "closed";
+      return Promise.resolve();
+    }
+  }
+  vi.stubGlobal("AudioContext", FakeAudioContext);
+  render(<App />);
+  expect(sessions).toHaveLength(1);
+  expect(sessions[0].state).toBe("suspended");
+  fireEvent.pointerUp(window);
+  expect(sessions[0].state).toBe("running");
+  fireEvent.click(screen.getByLabelText("Mechanical sound"));
+  expect(sessions[0].state).toBe("running");
+  fireEvent.click(screen.getByLabelText("Mechanical sound"));
+  expect(sessions).toHaveLength(1);
+  expect(sessions[0].state).toBe("running");
+});
