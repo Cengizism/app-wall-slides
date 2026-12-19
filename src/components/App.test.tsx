@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, test, expect, vi } from "vitest";
 import App from "./App";
+import * as audio from "./clicks";
 import { paginate, tiles, columns, rows } from "./layout";
 import slides from "../slides.json";
 
@@ -18,6 +19,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   localStorage.clear();
 });
 
@@ -97,66 +99,46 @@ test("shortcut hints are static and R and M have no effect", () => {
   render(<App />);
   const button = screen.getByLabelText("Mechanical sound");
   for (const key of ["m", "R"]) fireEvent.keyDown(window, { key });
-  expect(button).toHaveAttribute("aria-pressed", "true");
+  expect(button).toHaveAttribute("aria-pressed", "false");
   expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
   fireEvent.click(screen.getByText("Navigate"));
   expect(screen.getByRole("main")).toHaveAttribute("data-hidden", "false");
   expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
   expect(screen.getByText("Space").closest("button")).toBeNull();
-  fireEvent.click(button);
-  expect(button).toHaveAttribute("aria-pressed", "false");
 });
 
-test("turning sound back on resumes the same audio session", () => {
-  const sessions: {
-    state: string;
-    resume: () => Promise<void>;
-    close: () => Promise<void>;
-  }[] = [];
-  class FakeAudioContext {
-    state = "suspended";
-    sampleRate = 8000;
-    destination = {};
-    constructor() {
-      sessions.push(this);
-    }
-    createBuffer() {
-      return { getChannelData: () => new Float32Array(8) };
-    }
-    createBiquadFilter() {
-      return {
-        type: "",
-        frequency: { value: 0 },
-        Q: { value: 0 },
-        connect() {
-          return this;
-        },
-      };
-    }
-    createGain() {
-      return { gain: { value: 0 }, connect() {} };
-    }
-    resume() {
-      this.state = "running";
-      return Promise.resolve();
-    }
-    close() {
-      this.state = "closed";
-      return Promise.resolve();
-    }
-  }
-  vi.stubGlobal("AudioContext", FakeAudioContext);
-  render(<App />);
-  expect(sessions).toHaveLength(1);
-  expect(sessions[0].state).toBe("running");
-  sessions[0].state = "suspended";
+test("only the speaker enables sound and each visit starts muted", async () => {
+  const session = {
+    resume: vi.fn().mockResolvedValue(undefined),
+    play: vi.fn(),
+    close: vi.fn(),
+  };
+  vi.stubGlobal("AudioContext", class {});
+  const create = vi.spyOn(audio, "createClicks").mockReturnValue(session);
+  const view = render(<App />);
+  const button = screen.getByLabelText("Mechanical sound");
   fireEvent.pointerUp(window);
-  expect(sessions[0].state).toBe("running");
-  fireEvent.click(screen.getByLabelText("Mechanical sound"));
-  expect(sessions[0].state).toBe("running");
-  fireEvent.click(screen.getByLabelText("Mechanical sound"));
-  expect(sessions).toHaveLength(1);
-  expect(sessions[0].state).toBe("running");
+  fireEvent.keyDown(window, { key: "ArrowRight" });
+  expect(create).not.toHaveBeenCalled();
+  await act(async () => {
+    fireEvent.click(button);
+  });
+  expect(session.resume).toHaveBeenCalledOnce();
+  expect(session.play).toHaveBeenCalledOnce();
+  expect(button).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(button);
+  expect(session.close).toHaveBeenCalledOnce();
+  expect(button).toHaveAttribute("aria-pressed", "false");
+  await act(async () => {
+    fireEvent.click(button);
+  });
+  view.unmount();
+  expect(session.close).toHaveBeenCalledTimes(2);
+  render(<App />);
+  expect(screen.getByLabelText("Mechanical sound")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
 });
 
 test("only wall clicks toggle controls and the choice survives reloads", () => {

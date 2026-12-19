@@ -11,7 +11,7 @@ const pages = slides.flatMap((slide) => {
 export function usePlayback() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [sound, setSound] = useState(true);
+  const [sound, setSound] = useState(false);
   const [random, setRandom] = useState(() => {
     try {
       return localStorage.getItem("wallapp.random") === "true";
@@ -27,8 +27,6 @@ export function usePlayback() {
       // Continue with the in-memory setting.
     }
   }
-  const soundOn = useRef(true);
-  const audio = useRef<ReturnType<typeof createClicks> | null>(null);
   const clicks = useRef<ReturnType<typeof createClicks> | null>(null);
   const { lines, duration } = pages[index];
   const [elapsed, setElapsed] = useState(0);
@@ -57,34 +55,34 @@ export function usePlayback() {
 
   const togglePause = useCallback(() => setPaused((value) => !value), []);
 
-  const unlock = useCallback(() => {
-    if (!soundOn.current || !audio.current) return;
-    audio.current.resume();
-    clicks.current = audio.current;
-  }, []);
-
-  const toggleSound = useCallback(() => {
-    const next = !soundOn.current;
-    soundOn.current = next;
-    if (next) unlock();
-    else clicks.current = null;
-    setSound(next);
-  }, [unlock]);
-
-  useEffect(() => {
-    if (!window.AudioContext) return;
-    audio.current = createClicks();
-    unlock();
-    window.addEventListener("pointerup", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => {
-      window.removeEventListener("pointerup", unlock);
-      window.removeEventListener("keydown", unlock);
+  async function toggleSound() {
+    if (clicks.current) {
+      void clicks.current.close();
       clicks.current = null;
-      void audio.current?.close();
-      audio.current = null;
-    };
-  }, [unlock]);
+      setSound(false);
+      return;
+    }
+    if (!window.AudioContext) return;
+    const audio = createClicks();
+    clicks.current = audio;
+    try {
+      await audio.resume();
+      if (clicks.current !== audio) return;
+      setSound(true);
+      audio.play();
+    } catch {
+      if (clicks.current === audio) clicks.current = null;
+      void audio.close();
+    }
+  }
+
+  useEffect(
+    () => () => {
+      void clicks.current?.close();
+      clicks.current = null;
+    },
+    [],
+  );
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {

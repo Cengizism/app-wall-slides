@@ -20,16 +20,8 @@ export function createClicks() {
   volume.gain.value = 0.12;
   filter.connect(volume).connect(context.destination);
   return {
-    resume() {
-      if (context.state === "suspended") {
-        void context.resume().catch(() => {
-          // A later user gesture can retry when autoplay is restricted.
-        });
-      }
-    },
+    resume: () => context.resume(),
     play() {
-      // Autoplay restrictions can suspend audio until the first gesture.
-      // Never queue a burst of missed impacts while waiting for permission.
       if (context.state !== "running") return;
       const source = context.createBufferSource();
       source.buffer = buffer;
