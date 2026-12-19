@@ -1,36 +1,178 @@
-.App {
-  background-color: #282c34;
-  font-size: calc(1.6rem + 1.5vmin);
-  color: white;
-}
-
-blockquote {
-  min-height: 100vh;
-  max-width: 70%;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+body {
   margin: 0;
-  padding: 0 0 0 3rem;
 }
 
-blockquote i {
-  /* background: -webkit-linear-gradient(45deg, #a87506, #00ff95 80%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent; */
-  font-weight: bold;
+main {
+  --dark-wall: radial-gradient(
+    ellipse at 12% 8%,
+    #333435,
+    #151618 75%,
+    #101113
+  );
+  --wall: radial-gradient(ellipse at 12% 8%, #e1dfdb, #c2c0bc 72%, #adaaa7);
+  height: 100dvh;
+  min-height: 220px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  user-select: none;
+  background: var(--wall);
+  font:
+    500 12px/1 "Inter Variable",
+    sans-serif;
+  color: #eee;
 }
 
-cite {
-  margin-top: 0.8rem;
-  font-size: calc(0.5rem + 1.5vmin);
+main[data-theme="dark"] {
+  --wall: var(--dark-wall);
+}
+@media (prefers-color-scheme: dark) {
+  main[data-theme="system"] {
+    --wall: var(--dark-wall);
+  }
 }
 
-.swiper-slide {
-  opacity: 0 !important;
+.stage {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  touch-action: pan-y pinch-zoom;
 }
 
-.swiper-slide-visible {
-  opacity: 1 !important;
+header,
+footer,
+.panel,
+button,
+kbd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header,
+footer {
+  position: relative;
+  z-index: 1;
+  padding: clamp(8px, 2dvh, 22px) 2vw;
+  gap: 10px;
+}
+header {
+  justify-content: flex-end;
+}
+footer {
+  justify-content: space-between;
+}
+
+.panel {
+  background: #232426;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 0 0 1px #ffffff18,
+    0 2px 6px #0002;
+  padding: 4px;
+}
+button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 18px;
+  padding: 0;
+  gap: 6px;
+}
+button.panel {
+  width: 40px;
+  height: 40px;
+}
+button:hover {
+  background-color: #444548;
+}
+button:focus-visible {
+  outline: 2px solid #efb959;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+.themes {
+  color: #c6c6c8;
+}
+.themes [aria-pressed="true"] {
+  color: #212224;
+  background: #f3f1ec;
+}
+nav button {
+  padding: 0 9px;
+}
+kbd {
+  height: 18px;
+  min-width: 12px;
+  padding: 0 4px;
+  font:
+    500 10px "Inter Variable",
+    sans-serif;
+  border: 1px solid #ffffff36;
+  background: #ffffff0b;
+  border-radius: 5px;
+}
+kbd svg {
+  width: 13px;
+  height: 13px;
+}
+.status {
+  padding-left: 16px;
+  font-variant-numeric: tabular-nums;
+  gap: 10px;
+}
+.total {
+  color: #b6b6b9;
+}
+.track {
+  width: clamp(55px, 8vw, 140px);
+  height: 3px;
+  background: #ffffff36;
+  border-radius: 4px;
+}
+.track div {
+  height: 100%;
+  background: #f4be69;
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track div {
+    transition: none;
+  }
+}
+@media (max-width: 670px) {
+  footer {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  nav button {
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .track {
+    width: 110px;
+  }
+}
+
+/* Move pre-rendered digits without triggering text layout every second. */
+.digit {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1ch;
+  height: 1.4em;
+  overflow: hidden;
+}
+.digit span {
+  display: block;
+  line-height: 1.4;
+  word-break: break-all;
 }

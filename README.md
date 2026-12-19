@@ -1,16 +1,19 @@
 # WallApp
 
-This project is intended to be used at home for hobbying purposes.
+A split-flap display built with React, TypeScript and Vite. Inter is served locally through Fontsource. The controls use Lucide icons.
 
-https://cengizism.com/app-wall-slides/
+## Getting started
 
-## Documentation
+Use Node.js 22.12 or newer. Run `npm ci`, then `npm run dev` and open the URL printed by Vite. Run `npm test` for component and layout tests and `npm run build` for type checking and the production bundle.
 
-- https://console.cloud.google.com
-- https://console.firebase.google.com
-- https://console.cloud.google.com
-- https://firebase.google.com/docs/firestore
-- https://create-react-app.dev/docs/deployment/
-- https://jujuontheweb.medium.com/adding-firebase-database-restapi-to-react-app-8e8ba8d6422e
-- https://www.freecodecamp.org/news/how-to-use-the-firebase-database-in-react/
+## Editing the board
 
+Edit [src/slides.json](src/slides.json). Each slide has a `lines` array and an optional `cite` string. Lines wrap at 30 characters and the board holds 8 rows. Longer slides automatically paginate and share the 100-second slide duration. The footer counts individual board pages.
+
+## Controls
+
+- Arrow keys, Page Up, Page Down or horizontal swipes change pages.
+- Space pauses and resumes the countdown.
+- M or the speaker button toggles mechanical clicks. Sound starts muted.
+- Light, dark and system change the wall background. The default follows the system until a preference is saved in local storage.
+- The display respects the system reduced-motion preference.
