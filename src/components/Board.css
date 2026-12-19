@@ -20,12 +20,12 @@
   bottom: 2.7%;
   width: 100%;
   text-align: center;
-  color: #141415;
+  color: #777779;
   font:
     0.86cqw "Helvetica Neue",
     sans-serif;
   letter-spacing: 0.34cqw;
-  text-shadow: 0 0.08cqw #ffffff10;
+  text-shadow: 0 -0.07cqw #000b, 0 0.06cqw #ffffff14;
 }
 
 .grid {
