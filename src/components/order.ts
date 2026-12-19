@@ -35,10 +35,13 @@ export function advance(
   const count = order.length;
   if (random && step === 1 && position === count - 1 && count > 1) {
     const next = playlist(count, true);
-    // Rotate a repeated first page to the back.
-    return next.order[0] === order[position]
-      ? { order: [...next.order.slice(1), next.order[0]], position: 0 }
-      : next;
+    if (next.order[0] !== order[position]) return next;
+
+    // Swap with a random later page so avoiding a repeat doesn't bias the last slot.
+    const shuffled = [...next.order];
+    const j = 1 + Math.floor(Math.random() * (count - 1));
+    [shuffled[0], shuffled[j]] = [shuffled[j], shuffled[0]];
+    return { order: shuffled, position: 0 };
   }
   return { order, position: (position + step + count) % count };
 }

@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { advance, playlist, shuffle } from "./order";
 
 test("shuffle is deterministic for the same draws and leaves the input intact", () => {
@@ -32,3 +32,20 @@ test.each([true, false])(
     expect(advance(list, -1, random).position).toBe(5);
   },
 );
+
+test("a boundary repeat can move to any later slot", () => {
+  const list = { order: [1, 2, 3, 0], position: 3 };
+  const rng = vi.spyOn(Math, "random");
+  try {
+    for (const slot of [1, 2, 3]) {
+      // Keep the new shuffle in index order, then select the swap position.
+      for (let i = 0; i < 4; i++) rng.mockReturnValueOnce(0.99);
+      rng.mockReturnValueOnce((slot - 0.5) / 3);
+      const next = advance(list, 1, true);
+      expect(next.order[slot]).toBe(0);
+      expect(next.order[0]).toBe(slot);
+    }
+  } finally {
+    rng.mockRestore();
+  }
+});
