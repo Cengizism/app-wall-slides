@@ -149,3 +149,18 @@ test("turning sound back on resumes the same audio session", () => {
   expect(sessions).toHaveLength(1);
   expect(sessions[0].state).toBe("running");
 });
+
+test("only wall clicks toggle controls and the choice survives reloads", () => {
+  const view = render(<App />);
+  const main = screen.getByRole("main");
+  fireEvent.click(screen.getByLabelText("Split-flap display"));
+  fireEvent.click(screen.getByLabelText("light theme"));
+  expect(main).toHaveAttribute("data-hidden", "false");
+  fireEvent.click(main);
+  expect(main).toHaveAttribute("data-hidden", "true");
+  view.unmount();
+  render(<App />);
+  expect(screen.getByRole("main")).toHaveAttribute("data-hidden", "true");
+  fireEvent.click(screen.getByRole("main"));
+  expect(screen.getByRole("main")).toHaveAttribute("data-hidden", "false");
+});

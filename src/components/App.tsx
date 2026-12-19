@@ -32,7 +32,24 @@ function savedTheme(): Theme {
 
 function App() {
   const [theme, setTheme] = useState(savedTheme);
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return localStorage.getItem("wallapp.hideControls") === "true";
+    } catch {
+      return false;
+    }
+  });
   const start = useRef<number | null>(null);
+  const dragged = useRef(false);
+
+  function toggleControls() {
+    setHidden(!hidden);
+    try {
+      localStorage.setItem("wallapp.hideControls", String(!hidden));
+    } catch {
+      // Keep the in-memory preference when storage is disabled.
+    }
+  }
   const {
     lines,
     clicks,
@@ -67,6 +84,18 @@ function App() {
   return (
     <main
       data-theme={theme}
+      data-hidden={hidden}
+      onPointerDownCapture={() => {
+        dragged.current = false;
+      }}
+      onClick={(event) => {
+        if (
+          dragged.current ||
+          (event.target as Element).closest(".board, .panel, button")
+        )
+          return;
+        toggleControls();
+      }}
       onMouseDown={(event) => {
         if ((event.target as Element).closest("button")) event.preventDefault();
       }}
@@ -108,7 +137,7 @@ function App() {
         className="stage"
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
+          (event.target as Element).setPointerCapture(event.pointerId);
           start.current = event.clientX;
         }}
         onPointerCancel={() => {
@@ -118,6 +147,7 @@ function App() {
           if (!event.isPrimary || start.current === null) return;
           const distance = event.clientX - start.current;
           start.current = null;
+          dragged.current = Math.abs(distance) > 6;
           if (Math.abs(distance) > 35) move(distance < 0 ? 1 : -1);
         }}
       >
