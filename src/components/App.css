@@ -63,7 +63,8 @@ header {
   justify-content: flex-end;
 }
 footer {
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 20px;
 }
 
 .panel {
@@ -108,8 +109,44 @@ svg {
   color: light-dark(#fff, #212224);
   background: light-dark(#303135, #f3f1ec);
 }
-nav button {
-  padding: 0 9px;
+button.random {
+  margin-right: auto;
+  width: auto;
+  padding-inline: 15px;
+  gap: 10px;
+}
+.random span {
+  width: 30px;
+  padding: 2px;
+  border-radius: 12px;
+  background: light-dark(#88898b, #626367);
+}
+.random span::before {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+}
+.random[aria-checked="true"] span {
+  background: light-dark(#a95a0b, #f4be69);
+}
+.random[aria-checked="true"] span::before {
+  transform: translateX(15px);
+  background: light-dark(white, #232426);
+}
+.shortcuts,
+.shortcuts span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.shortcuts span {
+  gap: 6px;
+}
+.shortcuts kbd + kbd {
+  margin-left: -3px;
 }
 kbd {
   height: 18px;
@@ -118,8 +155,7 @@ kbd {
   font:
     500 10px "Inter Variable",
     sans-serif;
-  border: 1px solid light-dark(#17181936, #ffffff36);
-  background: light-dark(#17181908, #ffffff0b);
+  border: 1px solid light-dark(#17181960, #ffffff50);
   border-radius: 5px;
 }
 kbd svg {
@@ -151,18 +187,26 @@ kbd svg {
     transition: none;
   }
 }
-@media (max-width: 750px) {
+@media (max-width: 650px) {
   footer {
-    flex-direction: column-reverse;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-  nav button {
-    padding: 0 5px;
-    gap: 4px;
-    font-size: 11px;
+  .shortcuts {
+    order: -1;
+    width: 100%;
+    justify-content: flex-end;
   }
   .track {
-    width: 110px;
+    width: clamp(32px, 16vw, 100px);
+  }
+  .status {
+    gap: 6px;
+    padding-left: 10px;
+  }
+  button.random {
+    padding-inline: 10px;
+    gap: 6px;
   }
 }
 
@@ -180,22 +224,6 @@ kbd svg {
   word-break: break-all;
 }
 
-@media (max-width: 410px) {
-  nav.panel {
-    max-width: 94vw;
-    flex-wrap: wrap;
-  }
-  nav button {
-    padding: 0 3px;
-    gap: 3px;
-  }
-}
-
-button.replay {
-  width: auto;
-  padding-inline: 12px;
-}
-
 /* Reserve both toolbar rows so the board and progress track never move. */
 main[data-hidden="true"] header,
 main[data-hidden="true"] footer {
@@ -208,12 +236,14 @@ main[data-hidden="true"] .track {
   background: light-dark(#17181952, #ffffff50);
 }
 
-@media (max-width: 360px) {
-  header {
-    gap: 5px;
+@media (max-width: 355px) {
+  .track {
+    width: 32px;
   }
-  button.replay {
+  .status {
+    gap: 4px;
+  }
+  button.random {
     padding-inline: 8px;
-    font-size: 11px;
   }
 }

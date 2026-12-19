@@ -46,7 +46,7 @@ test("reduced motion settles immediately and navigation wraps on the same board"
   fireEvent.keyDown(window, { key: "ArrowLeft" });
   expect(screen.getByText(/ALBERT EINSTEIN/)).toBeInTheDocument();
   expect(container.querySelector(".slot")).toBe(slots[0]);
-  fireEvent.click(screen.getByLabelText("Next slide"));
+  fireEvent.keyDown(window, { key: "ArrowRight" });
   expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
 });
 
@@ -74,37 +74,45 @@ test("system theme is the default and manual selection persists", () => {
   expect(screen.getByRole("main")).toHaveAttribute("data-theme", "dark");
 });
 
-test("Random and R select another slide and preserve pause", () => {
+test("Random affects autoplay only, skips the current slide and persists", () => {
   vi.useFakeTimers();
+  const view = render(<App />);
+  const button = screen.getByRole("switch", { name: "Random" });
+  expect(button).toHaveAttribute("aria-checked", "false");
+  act(() => vi.advanceTimersByTime(60000));
+  fireEvent.click(button);
+  expect(screen.getByRole("timer")).toHaveAccessibleName("0:40");
+  const rng = vi.spyOn(Math, "random").mockReturnValue(0.99);
+  act(() => vi.advanceTimersByTime(40000));
+  rng.mockRestore();
+  expect(screen.getByText(/ALBERT EINSTEIN/)).toBeInTheDocument();
+  fireEvent.keyDown(window, { key: "ArrowRight" });
+  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  view.unmount();
   render(<App />);
-  act(() => vi.advanceTimersByTime(8000));
-  fireEvent.keyDown(window, { key: " " });
-  const board = document.querySelector(".sr-only")!;
-  const first = board.textContent;
-  fireEvent.click(screen.getByLabelText("Random slide"));
-  expect(board.textContent).not.toBe(first);
-  const second = board.textContent;
-  fireEvent.keyDown(window, { key: "r" });
-  expect(board.textContent).not.toBe(second);
-  act(() => vi.advanceTimersByTime(2000));
-  expect(screen.getByRole("timer")).toHaveAccessibleName("1:40");
+  expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
 });
 
-test("sound defaults on and both controls stay in sync with M", () => {
+test("shortcut hints are static and R and M have no effect", () => {
   render(<App />);
   const button = screen.getByLabelText("Mechanical sound");
+  for (const key of ["m", "R"]) fireEvent.keyDown(window, { key });
   expect(button).toHaveAttribute("aria-pressed", "true");
-  fireEvent.keyDown(window, { key: "m" });
-  expect(button).toHaveAttribute("aria-pressed", "false");
-  fireEvent.click(screen.getByText("Sound"));
-  expect(button).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+  fireEvent.click(screen.getByText("Navigate"));
+  expect(screen.getByRole("main")).toHaveAttribute("data-hidden", "false");
+  expect(screen.getByText(/MUTSUZ MUSUN/)).toBeInTheDocument();
+  expect(screen.getByText("Space").closest("button")).toBeNull();
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-pressed", "false");
 });
 
 test("turning sound back on resumes the same audio session", () => {
-  const sessions: { state: string; resume: () => Promise<void>; close: () => Promise<void> }[] =
-    [];
+  const sessions: {
+    state: string;
+    resume: () => Promise<void>;
+    close: () => Promise<void>;
+  }[] = [];
   class FakeAudioContext {
     state = "suspended";
     sampleRate = 8000;
@@ -140,7 +148,8 @@ test("turning sound back on resumes the same audio session", () => {
   vi.stubGlobal("AudioContext", FakeAudioContext);
   render(<App />);
   expect(sessions).toHaveLength(1);
-  expect(sessions[0].state).toBe("suspended");
+  expect(sessions[0].state).toBe("running");
+  sessions[0].state = "suspended";
   fireEvent.pointerUp(window);
   expect(sessions[0].state).toBe("running");
   fireEvent.click(screen.getByLabelText("Mechanical sound"));

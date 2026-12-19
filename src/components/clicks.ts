@@ -1,5 +1,5 @@
 // Short filtered noise bursts simulate a plastic leaf striking its stop.
-export function createClicks(onBlocked: (blocked: boolean) => void) {
+export function createClicks() {
   const context = new AudioContext();
   const buffer = context.createBuffer(
     1,
@@ -19,23 +19,13 @@ export function createClicks(onBlocked: (blocked: boolean) => void) {
   const volume = context.createGain();
   volume.gain.value = 0.12;
   filter.connect(volume).connect(context.destination);
-  function reportState() {
-    onBlocked(context.state !== "running");
-  }
-  context.onstatechange = reportState;
-  reportState();
   return {
-    async resume() {
-      if (context.state !== "running") {
-        try {
-          await context.resume();
-        } catch {
-          return false;
-        }
+    resume() {
+      if (context.state === "suspended") {
+        void context.resume().catch(() => {
+          // A later user gesture can retry when autoplay is restricted.
+        });
       }
-      if (context.state === "closed") return false;
-      reportState();
-      return context.state === "running";
     },
     play() {
       // Autoplay restrictions can suspend audio until the first gesture.
@@ -48,7 +38,6 @@ export function createClicks(onBlocked: (blocked: boolean) => void) {
       source.start(context.currentTime + Math.random() * 0.012);
     },
     close() {
-      context.onstatechange = null;
       return context.close();
     },
   };

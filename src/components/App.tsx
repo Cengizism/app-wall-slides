@@ -57,11 +57,9 @@ function App() {
     count,
     paused,
     sound,
-    blocked,
-    playWithSound,
-    replay,
+    random,
+    toggleRandom,
     move,
-    randomSlide,
     togglePause,
     toggleSound,
     seconds,
@@ -91,7 +89,9 @@ function App() {
       onClick={(event) => {
         if (
           dragged.current ||
-          (event.target as Element).closest(".board, .panel, button")
+          (event.target as Element).closest(
+            ".board, .panel, .shortcuts, button",
+          )
         )
           return;
         toggleControls();
@@ -101,16 +101,11 @@ function App() {
       }}
     >
       <header>
-        {blocked && (
-          <button className="panel replay" data-replay onClick={playWithSound}>
-            <Play /> Play with sound
-          </button>
-        )}
         <button
           className="panel"
           aria-label="Mechanical sound"
           aria-pressed={sound}
-          title={sound ? "Mute (M)" : "Enable sound (M)"}
+          title={sound ? "Mute" : "Enable sound"}
           onClick={toggleSound}
         >
           <SoundIcon />
@@ -151,38 +146,31 @@ function App() {
           if (Math.abs(distance) > 35) move(distance < 0 ? 1 : -1);
         }}
       >
-        <Board replay={replay} clicks={clicks} lines={lines} />
+        <Board clicks={clicks} lines={lines} />
       </div>
       <footer>
-        <nav className="panel" aria-label="Playback shortcuts">
-          <button onClick={() => move(-1)} aria-label="Previous slide">
+        <button
+          className="panel random"
+          role="switch"
+          aria-checked={random}
+          onClick={toggleRandom}
+        >
+          Random <span aria-hidden="true" />
+        </button>
+        <div className="shortcuts">
+          <span>
             <kbd>
-              <ArrowLeft />
+              <ArrowLeft aria-label="Left arrow" />
             </kbd>
-            Prev
-          </button>
-          <button onClick={() => move(1)} aria-label="Next slide">
             <kbd>
-              <ArrowRight />
-            </kbd>
-            Next
-          </button>
-          <button onClick={togglePause}>
-            <kbd>Space</kbd>
-            {paused ? "Resume" : "Pause"}
-          </button>
-          <button
-            onClick={randomSlide}
-            aria-label="Random slide"
-            aria-keyshortcuts="R"
-          >
-            <kbd>R</kbd>Random
-          </button>
-          <button onClick={toggleSound}>
-            <kbd>M</kbd>
-            {sound ? "Mute" : "Sound"}
-          </button>
-        </nav>
+              <ArrowRight aria-label="Right arrow" />
+            </kbd>{" "}
+            Navigate
+          </span>
+          <span>
+            <kbd>Space</kbd> {paused ? "Resume" : "Pause"}
+          </span>
+        </div>
         <div className="panel status">
           <span>
             Slide {index + 1} <span className="total">/ {count}</span>
