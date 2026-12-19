@@ -1,3 +1,4 @@
+import { symbols } from "./symbols";
 import { columns, rows } from "./layout";
 
 const reel = " ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!?.,%#&+-";
@@ -50,7 +51,14 @@ function faceCache(width: number, height: number, fontSize: number) {
     light.addColorStop(1, "#0004");
     ctx.fillStyle = light;
     ctx.fillRect(0, 0, width, height);
-    if (typeof glyph === "string") {
+    const symbol = typeof glyph === "string" && symbols[glyph];
+    if (symbol) {
+      const size = width * 0.9;
+      ctx.translate((width - size) / 2, (height - size) / 2);
+      ctx.scale(size / 24, size / 24);
+      ctx.fillStyle = symbol.color;
+      ctx.fill(new Path2D(symbol.path), "evenodd");
+    } else if (typeof glyph === "string") {
       ctx.font = `350 ${fontSize}px "Inter Variable", sans-serif`;
       ctx.fillStyle = "#fff";
       ctx.textAlign = "center";

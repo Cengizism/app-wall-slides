@@ -21,14 +21,16 @@ function wrap(text: string) {
 interface Slide {
   lines: string[];
   cite?: string;
+  symbol?: string;
 }
 
-export function paginate({ lines, cite }: Slide) {
+export function paginate({ lines, cite, symbol }: Slide) {
   const groups = lines.map(wrap);
   if (cite) {
     const credit = wrap(cite);
     const last = groups.at(-1);
-    if (last && last.length + credit.length < rows) last.push("", ...credit);
+    if (last && last.length + credit.length < rows)
+      last.push(symbol ?? "", ...credit);
     else groups.push(credit);
   }
   const pages: string[][] = [[]];

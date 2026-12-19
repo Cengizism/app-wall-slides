@@ -8,6 +8,7 @@ import {
 import { afterEach, beforeEach, test, expect, vi } from "vitest";
 import App from "./App";
 import * as audio from "./clicks";
+import { symbols } from "./symbols";
 import { paginate, tiles, columns, rows } from "./layout";
 import slides from "../slides.json";
 
@@ -29,7 +30,14 @@ test("each message fits one board with all words and credits intact", () => {
     expect(pages).toHaveLength(1);
     expect(pages[0].length).toBeLessThanOrEqual(rows);
     expect(tiles(pages[0])).toHaveLength(rows * columns);
-    const original = [...slide.lines, slide.cite].filter(Boolean).join(" ");
+    if (slide.symbol) {
+      expect(symbols[slide.symbol]).toBeDefined();
+      expect(slide.symbol).toHaveLength(1);
+      expect(tiles(pages[0]).split(slide.symbol)).toHaveLength(2);
+    }
+    const original = [...slide.lines, slide.symbol, slide.cite]
+      .filter(Boolean)
+      .join(" ");
     expect(pages[0].filter(Boolean).join(" ")).toBe(original.toUpperCase());
     expect(original).not.toMatch(/^\d+\.|\.$/);
   }

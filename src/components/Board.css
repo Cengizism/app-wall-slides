@@ -82,9 +82,18 @@
   transform: scaleX(0.85);
 }
 
+.half svg {
+  position: absolute;
+  width: 90%;
+  left: 5%;
+  height: 202%;
+}
+
+.top svg,
 .top::before {
   top: 0;
 }
+.bottom svg,
 .bottom::before {
   bottom: 0;
   color: #f3f3f1;

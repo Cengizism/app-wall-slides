@@ -4,7 +4,8 @@
       "Simplicity is the ultimate sophistication"
     ],
     "cite": "Apple II brochure, 1977",
-    "source": "https://quoteinvestigator.com/2015/04/02/simple/"
+    "source": "https://quoteinvestigator.com/2015/04/02/simple/",
+    "symbol": "◆"
   },
   {
     "lines": [
@@ -18,14 +19,16 @@
       "There is no charm equal to tenderness of heart"
     ],
     "cite": "Jane Austen",
-    "source": "https://en.wikiquote.org/wiki/Emma_%28novel%29"
+    "source": "https://en.wikiquote.org/wiki/Emma_%28novel%29",
+    "symbol": "♥"
   },
   {
     "lines": [
       "We are all in the gutter, but some of us are looking at the stars"
     ],
     "cite": "Oscar Wilde",
-    "source": "https://en.wikiquote.org/wiki/Oscar_Wilde"
+    "source": "https://en.wikiquote.org/wiki/Oscar_Wilde",
+    "symbol": "★"
   },
   {
     "lines": [
@@ -53,14 +56,16 @@
       "Forever is composed of nows"
     ],
     "cite": "Emily Dickinson",
-    "source": "https://www.poetryfoundation.org/poems/52202/forever-is-composed-of-nows-690"
+    "source": "https://www.poetryfoundation.org/poems/52202/forever-is-composed-of-nows-690",
+    "symbol": "∞"
   },
   {
     "lines": [
       "If there is no struggle, there is no progress"
     ],
     "cite": "Frederick Douglass",
-    "source": "https://en.wikiquote.org/wiki/Frederick_Douglas"
+    "source": "https://en.wikiquote.org/wiki/Frederick_Douglas",
+    "symbol": "→"
   },
   {
     "lines": [
@@ -95,7 +100,8 @@
       "Have a heart that never hardens, and a temper that never tires, and a touch that never hurts"
     ],
     "cite": "Charles Dickens",
-    "source": "https://en.wikiquote.org/wiki/Charles_Dickens"
+    "source": "https://en.wikiquote.org/wiki/Charles_Dickens",
+    "symbol": "♥"
   },
   {
     "lines": [
@@ -144,7 +150,8 @@
       "I am not afraid of storms, for I am learning how to sail my ship"
     ],
     "cite": "Louisa May Alcott",
-    "source": "https://en.wikiquote.org/wiki/Louisa_May_Alcott"
+    "source": "https://en.wikiquote.org/wiki/Louisa_May_Alcott",
+    "symbol": "☁"
   },
   {
     "lines": [
@@ -172,7 +179,8 @@
       "All that we see or seem is but a dream within a dream"
     ],
     "cite": "Edgar Allan Poe",
-    "source": "https://en.wikiquote.org/wiki/Edgar_Poe"
+    "source": "https://en.wikiquote.org/wiki/Edgar_Poe",
+    "symbol": "☾"
   },
   {
     "lines": [
@@ -200,7 +208,8 @@
       "'Tis better to have loved and lost than never to have loved at all"
     ],
     "cite": "Alfred Tennyson",
-    "source": "https://www.poetryfoundation.org/poems/45336/in-memoriam-a-h-h-obiit-mdcccxxxiii-27"
+    "source": "https://www.poetryfoundation.org/poems/45336/in-memoriam-a-h-h-obiit-mdcccxxxiii-27",
+    "symbol": "♥"
   },
   {
     "lines": [
@@ -235,6 +244,7 @@
       "Gravitation is not the reason for falling in love"
     ],
     "cite": "After Albert Einstein",
-    "source": "https://en.wikiquote.org/wiki/Albert_Einstein"
+    "source": "https://en.wikiquote.org/wiki/Albert_Einstein",
+    "symbol": "♥"
   }
 ]

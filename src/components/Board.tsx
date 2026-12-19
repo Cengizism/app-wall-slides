@@ -1,10 +1,30 @@
 import "./Board.css";
 import { memo, useLayoutEffect, useRef, type RefObject } from "react";
 import { columns, rows, tiles } from "./layout";
+import { symbols } from "./symbols";
 import { animateFlaps } from "./flaps";
 import type { createClicks } from "./clicks";
 
 type Clicks = RefObject<ReturnType<typeof createClicks> | null>;
+
+function slot(letter: string, index: number) {
+  const symbol = symbols[letter];
+  const icon = symbol && (
+    <svg viewBox="0 0 24 24" fill={symbol.color}>
+      <path d={symbol.path} fillRule="evenodd" />
+    </svg>
+  );
+  return (
+    <div className="slot" key={index}>
+      <div className="half top" data-letter={icon ? undefined : letter}>
+        {icon}
+      </div>
+      <div className="half bottom" data-letter={icon ? undefined : letter}>
+        {icon}
+      </div>
+    </div>
+  );
+}
 
 function Board({ lines, clicks }: { lines: string[]; clicks: Clicks }) {
   const overlay = useRef<HTMLCanvasElement>(null);
@@ -39,16 +59,11 @@ function Board({ lines, clicks }: { lines: string[]; clicks: Clicks }) {
         }}
         aria-hidden="true"
       >
-        {Array.from(target, (letter, i) => (
-          <div className="slot" key={i}>
-            <div className="half top" data-letter={letter} />
-            <div className="half bottom" data-letter={letter} />
-          </div>
-        ))}
+        {Array.from(target, slot)}
         <canvas ref={overlay} />
       </div>
       <span className="sr-only" aria-live="polite">
-        {lines.join(" ")}
+        {lines.filter((line) => !symbols[line]).join(" ")}
       </span>
     </section>
   );
